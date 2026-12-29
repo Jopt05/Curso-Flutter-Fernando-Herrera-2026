@@ -25,6 +25,24 @@ class VideoScrollableView extends StatelessWidget {
               )
             ),
 
+            Positioned.fill(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [
+                      Colors.transparent,
+                      Colors.black87
+                    ],
+                    stops: [
+                      0.5, 1.0
+                    ],
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                  ),
+                ),
+              )
+            ),
+
             Positioned(
               child: VideoButtons(video: videoPost),
               bottom: 40,
