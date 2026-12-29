@@ -27,5 +27,17 @@ const appMenuItems = <MenuItem>[
     link: '/cards',
     icon: Icons.credit_card
   ),
+  MenuItem(
+    title: 'Progress Indicators',
+    subtitle: 'Generales y controlados',
+    link: '/progress',
+    icon: Icons.refresh_rounded
+  ),
+  MenuItem(
+    title: 'Snackbars',
+    subtitle: 'Snackbars y diálogos',
+    link: '/snackbars',
+    icon: Icons.bar_chart
+  ),
 
 ];
