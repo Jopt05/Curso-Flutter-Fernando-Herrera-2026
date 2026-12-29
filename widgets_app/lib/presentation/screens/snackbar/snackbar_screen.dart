@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class SnackbarScreen extends StatelessWidget {
 
@@ -23,9 +24,43 @@ class SnackbarScreen extends StatelessWidget {
             
           },
         ),
+        duration: Duration(
+          seconds: 2
+        ),
       )
     );
 
+  }
+
+  void openDialog( BuildContext context ) {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) {
+        return AlertDialog(
+          title: Text(
+            'Estás seguro?'
+          ),
+          content: Text(
+            'Texto de prueba'
+          ),
+          actions: [
+            TextButton(
+              child: Text('Cancelar'),
+              onPressed: () {
+                context.pop();
+              },
+            ),
+            FilledButton(
+              child: Text('Aceptar'),
+              onPressed: () {
+                context.pop();
+              },
+            )
+          ],
+        );
+      },
+    );
   }
 
   @override
@@ -47,13 +82,15 @@ class SnackbarScreen extends StatelessWidget {
           children: [
             FilledButton.tonal(
               onPressed: () {
-                
+                showAboutDialog(
+                  context: context
+                );
               },
               child: Text('Licencias usadas'),
             ),
             FilledButton.tonal(
               onPressed: () {
-                
+                openDialog(context);
               },
               child: Text('Mostrar diálogo'),
             )

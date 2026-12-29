@@ -39,5 +39,23 @@ const appMenuItems = <MenuItem>[
     link: '/snackbars',
     icon: Icons.bar_chart
   ),
+  MenuItem(
+    title: 'Animated container',
+    subtitle: 'Stateful widget animado',
+    link: '/animated',
+    icon: Icons.check_box_outline_blank_rounded
+  ),
+  MenuItem(
+    title: 'UI - Controls + Tiles',
+    subtitle: 'Serie de controles',
+    link: '/ui-controls',
+    icon: Icons.car_rental_outlined
+  ),
+  MenuItem(
+    title: 'Introducción a la aplicación',
+    subtitle: 'Pequeño tutorial introductorio',
+    link: '/tutorial',
+    icon: Icons.accessible_rounded
+  ),
 
 ];
