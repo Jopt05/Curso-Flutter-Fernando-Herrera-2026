@@ -16,11 +16,41 @@ final slides = <SlideInfo>[
   SlideInfo(title: 'Disfruta la comida', caption: 'Caption 3', imageUrl: 'assets/images/3.png'),
 ];
 
-class AppTutorialScreen extends StatelessWidget {
+class AppTutorialScreen extends StatefulWidget {
 
   static const name = 'tutorial_screen';
 
   const AppTutorialScreen({super.key});
+
+  @override
+  State<AppTutorialScreen> createState() => _AppTutorialScreenState();
+}
+
+class _AppTutorialScreenState extends State<AppTutorialScreen> {
+
+  final _pageViewController = PageController();
+  bool endReached = false;
+
+  @override
+  void initState() { 
+    super.initState();
+    
+    _pageViewController.addListener(() {
+
+      final page = _pageViewController.page ?? 0;
+      if( !endReached && page >= (slides.length - 1.5) ) {
+        endReached = true;
+        setState(() {});
+      };
+
+    });
+  }
+
+  @override
+  void dispose() { 
+    _pageViewController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -29,6 +59,8 @@ class AppTutorialScreen extends StatelessWidget {
       body: Stack(
         children: [
           PageView(
+            controller: _pageViewController,
+
             physics: BouncingScrollPhysics(),
             children: [
               ...slides.map(
@@ -46,7 +78,18 @@ class AppTutorialScreen extends StatelessWidget {
                 context.pop();
               },
             ),
-          )
+          ),
+
+          endReached ? Positioned(
+            bottom: 50,
+            right: 30,
+            child: FilledButton(
+              child: Text('Comenzar'),
+              onPressed: () {
+                context.pop();
+              },
+            ),
+          ) : SizedBox()
         ],
       ),
     );
