@@ -63,5 +63,17 @@ const appMenuItems = <MenuItem>[
     link: '/infinite',
     icon: Icons.list_alt_rounded
   ),
+  MenuItem(
+    title: 'Counter screen',
+    subtitle: 'Contador',
+    link: '/counter',
+    icon: Icons.plus_one
+  ),
+  MenuItem(
+    title: 'Theme changer screen',
+    subtitle: 'Cambiar tema',
+    link: '/theme-changer',
+    icon: Icons.dark_mode
+  ),
 
 ];
