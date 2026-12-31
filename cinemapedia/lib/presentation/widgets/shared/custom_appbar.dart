@@ -1,14 +1,24 @@
+import 'package:cinemapedia/domain/entities/movie.dart';
+import 'package:cinemapedia/presentation/delegates/search_movie_delegate.dart';
+import 'package:cinemapedia/presentation/providers/movies/movies_repository_provider.dart';
+import 'package:cinemapedia/presentation/providers/search/search_movies_provider.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-class CustomAppbar extends StatelessWidget {
+class CustomAppbar extends ConsumerWidget {
   const new({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
 
     final colors = Theme.of(context).colorScheme;
     final titleStyle = Theme.of(context).textTheme.titleMedium;
+
+    final movieRepository = ref.read(
+      movieRepositoryProvider
+    );
 
     return SafeArea(
       bottom: false,
@@ -36,7 +46,32 @@ class CustomAppbar extends StatelessWidget {
               Spacer(),
 
               IconButton(
-                onPressed: () {
+                onPressed: () {                          
+                  final searchQuery = ref.read(
+                    searchQueryProvider
+                  );
+                  final searchedMovies = ref.read(
+                    searchedMoviesProvider
+                  );
+
+                  final movie = showSearch<Movie?>(
+                    query: searchQuery,
+                    context: context,
+                    delegate: SearchMovieDelegate(
+                      initialMovies: searchedMovies,
+                      searchMovies: ref.read(
+                        searchedMoviesProvider.notifier
+                      ).searchMoviesByQuery
+                    )
+                  ).then((movie) {
+
+                    if( movie == null ) return;
+
+                    context.push(
+                      '/movie/${movie.id}'
+                    );
+
+                  });
                   
                 },
                 icon: Icon(

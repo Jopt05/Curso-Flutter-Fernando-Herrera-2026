@@ -16,8 +16,10 @@ class MovieMapper {
     popularity: moviedb.popularity,
     posterPath: (moviedb.posterPath != '')
         ? 'https://image.tmdb.org/t/p/w600_and_h900_face/${moviedb.posterPath}.jpg'
-        : 'no-poster',
-    releaseDate: moviedb.releaseDate,
+        : 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQA6ySfS7gSZrmCZf9W068rsc8ZZkccy2j9SNM0X8fQVrdfSHlicnhlyhfB&s=10',
+    releaseDate: moviedb.releaseDate != null
+      ? moviedb.releaseDate!
+      : DateTime.now(),
     title: moviedb.title,
     video: moviedb.video,
     voteAverage: moviedb.voteAverage,

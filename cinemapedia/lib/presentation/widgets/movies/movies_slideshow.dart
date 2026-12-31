@@ -20,7 +20,7 @@ class MoviesSlideshow extends StatelessWidget {
 
     return SizedBox(
       height: 210,
-      width: 100,
+      width: 150,
       child: Swiper(
         viewportFraction: 0.8,
         scale: 0.9,

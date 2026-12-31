@@ -47,4 +47,11 @@ class MovieRepositoryImpl implements MoviesRepository {
     );
   }
 
+  @override
+  Future<List<Movie>> searchMovies(String query) {
+    return movieDbDatasource.searchMovies(
+      query
+    );
+  }
+
 }

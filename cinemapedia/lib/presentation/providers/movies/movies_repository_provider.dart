@@ -12,3 +12,4 @@ final movieRepositoryProvider = Provider(
     );
   },
 );
+

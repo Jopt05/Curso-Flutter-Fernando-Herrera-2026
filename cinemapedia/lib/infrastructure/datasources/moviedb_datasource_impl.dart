@@ -128,4 +128,31 @@ class MoviedbDatasourceImpl implements MoviesDatasource {
 
   }
 
+  @override
+  Future<List<Movie>> searchMovies(String query) async {
+
+    if( query.isEmpty ) {
+      return [];
+    }
+
+    final response = await dio.get(
+      '/search/movie',
+      queryParameters: {
+        'query': query
+      }
+    );
+
+     final movieDBResponse = MovieDbResponse.fromJson(
+      response.data
+    );
+
+    final List<Movie> movies = movieDBResponse
+      .results
+      .where((movieResult) => movieResult.posterPath != 'no-poster')
+      .map((movieResult) => MovieMapper.movieDbToEntity(movieResult))
+      .toList();
+
+    return movies;
+
+  }
 }
