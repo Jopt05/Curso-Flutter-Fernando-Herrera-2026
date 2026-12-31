@@ -2,6 +2,7 @@ import 'package:cinemapedia/config/constants/environment.dart';
 import 'package:cinemapedia/domain/datasources/movies_datasource.dart';
 import 'package:cinemapedia/domain/entities/movie.dart';
 import 'package:cinemapedia/infrastructure/mappers/movie_mapper.dart';
+import 'package:cinemapedia/infrastructure/models/moviedb/movie_details.dart';
 import 'package:cinemapedia/infrastructure/models/moviedb/moviedb_response.dart';
 import 'package:dio/dio.dart';
 
@@ -107,6 +108,23 @@ class MoviedbDatasourceImpl implements MoviesDatasource {
       .toList();
 
     return movies;
+
+  }
+
+  @override
+  Future<Movie> getMovieById(String id) async {
+
+    final response = await dio.get(
+      '/movie/${id}'
+    );   
+
+    final movieDb = MovieDetailsResponse.fromJson(response.data);
+
+    final Movie movie = MovieMapper.movieDetailsToEntity(
+      movieDb
+    );
+
+    return movie;
 
   }
 

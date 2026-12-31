@@ -40,4 +40,11 @@ class MovieRepositoryImpl implements MoviesRepository {
     );
   }
 
+  @override
+  Future<Movie> getMovieById(String id) {
+    return movieDbDatasource.getMovieById(
+      id
+    );
+  }
+
 }

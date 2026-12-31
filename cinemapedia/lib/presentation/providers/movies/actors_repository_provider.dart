@@ -1,0 +1,17 @@
+
+
+
+import 'package:cinemapedia/domain/datasources/actors_datasource.dart';
+import 'package:cinemapedia/infrastructure/datasources/actor_moviedb_datasource_impl.dart';
+import 'package:cinemapedia/infrastructure/datasources/moviedb_datasource_impl.dart';
+import 'package:cinemapedia/infrastructure/repositories/actor_repository_impl.dart';
+import 'package:cinemapedia/infrastructure/repositories/movie_repository_impl.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+final actorsRepositoryProvider = Provider(
+  (ref) {
+    return ActorRepositoryImpl(
+      actorsDatasource: ActorMoviedbDatasourceImpl()
+    );
+  },
+);

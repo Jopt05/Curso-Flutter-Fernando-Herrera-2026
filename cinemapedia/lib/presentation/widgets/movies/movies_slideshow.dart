@@ -16,31 +16,26 @@ class MoviesSlideshow extends StatelessWidget {
   Widget build(BuildContext context) {
 
     final colors = Theme.of(context).colorScheme;
-    
+    final slideShowMovies = movies.sublist(0,5);
+
     return SizedBox(
       height: 210,
-      width: double.infinity,
+      width: 100,
       child: Swiper(
+        viewportFraction: 0.8,
+        scale: 0.9,
+        autoplay: true,
         pagination: SwiperPagination(
-          margin: EdgeInsets.only(
-            top: 0
-          ),
+          margin: const EdgeInsets.only(top: 0),
           builder: DotSwiperPaginationBuilder(
             activeColor: colors.primary,
             color: colors.secondary
           )
         ),
-        itemCount: movies.length,
-        // scale: 3.0,
-        // viewportFraction: 0.8,
-        itemBuilder: (context, index) {
-          final movie = movies[index];
-
-          return _Slide(movie: movie);
-        },
+        itemCount: slideShowMovies.length,
+        itemBuilder: (context, index) => _Slide(movie: slideShowMovies[index] ),
       ),
     );
-
   }
 }
 

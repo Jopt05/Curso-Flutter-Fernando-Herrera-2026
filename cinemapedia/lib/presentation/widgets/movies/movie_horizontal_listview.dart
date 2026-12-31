@@ -2,6 +2,7 @@ import 'package:animate_do/animate_do.dart';
 import 'package:cinemapedia/config/helpers/human_formats.dart';
 import 'package:cinemapedia/domain/entities/movie.dart';
 import 'package:flutter/widgets.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 class MovieHorizontalListview extends StatefulWidget {
@@ -149,7 +150,7 @@ class _Slide extends StatelessWidget {
           
           // Imagen 
           SizedBox(
-            width: 150,
+            width: 120,
             height: 200,
             child: ClipRRect(
               borderRadius: BorderRadiusGeometry.circular(20),
@@ -165,8 +166,15 @@ class _Slide extends StatelessWidget {
                     );
                   }
 
-                  return BounceIn(
-                    child: child,
+                  return GestureDetector(
+                    onTap: () {
+                      context.push(
+                        '/movie/${ movie.id }'
+                      );
+                    },
+                    child: BounceIn(
+                      child: child,
+                    ),
                   );
                 },
               ),
