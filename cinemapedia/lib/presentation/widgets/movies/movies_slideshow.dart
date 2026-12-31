@@ -8,20 +8,21 @@ import 'package:material_ui/material_ui.dart';
 
 class MoviesSlideshow extends StatelessWidget {
 
-  final List<Movie> movies;
+  List<Movie> movies;
 
-  const new({super.key, required this.movies});
+  new({super.key, required this.movies});
 
   @override
   Widget build(BuildContext context) {
 
     final colors = Theme.of(context).colorScheme;
-    final slideShowMovies = movies.sublist(0,5);
+    movies = movies.sublist(0,5);
 
     return SizedBox(
       height: 210,
-      width: 150,
+      // width: MediaQuery.of(context).size.width,
       child: Swiper(
+        loop: false,
         viewportFraction: 0.8,
         scale: 0.9,
         autoplay: true,
@@ -32,8 +33,8 @@ class MoviesSlideshow extends StatelessWidget {
             color: colors.secondary
           )
         ),
-        itemCount: slideShowMovies.length,
-        itemBuilder: (context, index) => _Slide(movie: slideShowMovies[index] ),
+        itemCount: movies.length,
+        itemBuilder: (context, index) => _Slide(movie: movies[index] ),
       ),
     );
   }
