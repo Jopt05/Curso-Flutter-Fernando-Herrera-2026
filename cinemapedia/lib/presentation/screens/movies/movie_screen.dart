@@ -1,6 +1,8 @@
 import 'package:cinemapedia/domain/entities/movie.dart';
 import 'package:cinemapedia/presentation/providers/movies/actors_provider.dart';
 import 'package:cinemapedia/presentation/providers/movies/movie_info_provider.dart';
+import 'package:cinemapedia/presentation/storage/favorite_movies_provider.dart';
+import 'package:cinemapedia/presentation/storage/is_favorite_movie_provider.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -76,18 +78,57 @@ class _MovieScreenState extends ConsumerState<MovieScreen> {
   }
 }
 
-class _CustomSliverAppBar extends StatelessWidget {
+class _CustomSliverAppBar extends ConsumerWidget {
 
   final Movie movie;
 
   const new({super.key, required this.movie});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
 
     final deviceSize = MediaQuery.of(context).size;
+    final favoriteProvider = ref.read(
+      favoriteMoviesProvider.notifier
+    );
+
+    final isFavoriteFuture = ref.watch(
+      isFavoriteMovieProvider(movie.id)
+    );
 
     return SliverAppBar(
+
+      actions: [
+
+        IconButton(
+          onPressed: () async {
+            
+            await favoriteProvider.toggleFavoriteMovie(
+              movie
+            );
+
+            ref.invalidate(
+              isFavoriteMovieProvider(
+                movie.id
+              )
+            );
+
+          },
+          icon: isFavoriteFuture.when(
+            data: (isFavorite) => isFavorite
+              ? Icon( Icons.favorite, color: Colors.red )
+              : Icon( Icons.favorite_outline ), 
+            error: (_, _) {
+              return throw Exception('Error al carga el estado');
+            }, 
+            loading: () => CircularProgressIndicator(
+              strokeWidth: 2,
+            )
+          ),
+        )
+
+      ],
+
       backgroundColor: Colors.black,
       expandedHeight: deviceSize.height * 0.7,
       foregroundColor: Colors.white,
@@ -131,6 +172,27 @@ class _CustomSliverAppBar extends StatelessWidget {
                 ),
               ),
             ),
+
+            // Sombra favoritos 
+            SizedBox.expand(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [
+                      Colors.black87,
+                      Colors.transparent,
+                    ],
+                    begin: Alignment.topRight,
+                    end: Alignment.bottomLeft,
+                    stops: [
+                      0.0,
+                      0.4
+                    ]
+                  )
+                ),
+              ),
+            ),
+            
 
             SizedBox.expand(
               child: DecoratedBox(
